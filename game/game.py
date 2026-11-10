@@ -31,8 +31,8 @@ class Game():
     def victory(self):
         ok = 0
         maxi = (self.board.width* self.board.height) - self.board.mine_count
-        for i in range(self.board.width):
-            for j in range(self.board.height):
+        for i in range(self.board.height):
+            for j in range(self.board.width):
                 if not (self.board.grid[i][j].is_mine) and self.board.grid[i][j].is_revealed:
                     ok += 1
         if ok == maxi:
