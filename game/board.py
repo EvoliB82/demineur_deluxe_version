@@ -65,7 +65,8 @@ class Board:
         Calculates the number of mines surrounding
         """  
         count = 0
-        for i in self.get_neighbors(row, col):
+        neighbors, _ = self.get_neighbors(row,col)
+        for i in neighbors:
            if i.is_mine:
                 count += 1
         current = self.grid[row][col]

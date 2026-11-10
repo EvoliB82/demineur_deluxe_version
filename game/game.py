@@ -1,4 +1,3 @@
-from cell import Cell
 from board import Board
 
 class Game():
@@ -18,6 +17,27 @@ class Game():
         self.won = False
         self.board.place_mines()
         self.board.calculate_all_neighbors()
+    
+    def reveal_area(self, row : int, col : int) -> None:
+        current = self.board.grid[row][col]
+        if current.is_revealed or current.is_flagged:
+            return None
+        current.reveal()
+        if current.neighbor_mines == 0:
+            neighbors, cells = self.board.get_neighbors(row, col)
+            for cell, (r,c) in zip(neighbors, cells):
+                self.reveal_area(r,c)
+    
+    def victory(self):
+        ok = 0
+        maxi = (self.board.width* self.board.height) - self.board.mine_count
+        for i in range(self.board.width):
+            for j in range(self.board.height):
+                if not (self.board.grid[i][j].is_mine) and self.board.grid[i][j].is_revealed:
+                    ok += 1
+        if ok == maxi:
+            self.won = True
+            self.game_over = True
 
     def reveal(self, row : int, col : int) -> None:
         """
@@ -26,10 +46,13 @@ class Game():
         if not self.game_over:
             current = self.board.grid[row][col]
             if not(current.is_revealed or current.is_flagged):
-                current.reveal()
                 if current.is_mine:
+                    current.reveal()
                     self.game_over = True
                     self.won = False
+                else:
+                    self.reveal_area(row,col)
+                    self.victory()
     
     def toggle_flag(self, row : int, col : int) -> None:
         """
@@ -39,15 +62,8 @@ class Game():
             current = self.board.grid[row][col]
             current.toggle_flag()
 
-    def reveal_area(self, row : int, col : int) -> None:
-        current = self.board.grid[row][col]
-        if current.is_revealed or current.is_flagged:
-            return None
-        current.is_revealed = True
-        if current.neighbor_mines == 0:
-            neighbors, cells = self.board.get_neighbors(row, col)
-            for cell, (r,c) in zip(neighbors, cells):
-                self.reveal_area(r,c)
+
+
 
 
             
