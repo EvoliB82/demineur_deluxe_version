@@ -80,4 +80,9 @@ class Board:
             for j in range(self.width):
                 self.calculate_neighbors(i,j)
 
+    def is_possible(self, row : int, col : int) -> bool:
+        """
+        Returns if the cell belongs to the board
+        """
+        return (0 <= row < self.height) and (0 <= col < self.width)
     

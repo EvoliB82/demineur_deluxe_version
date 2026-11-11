@@ -26,7 +26,8 @@ class Game():
         if current.neighbor_mines == 0:
             neighbors, cells = self.board.get_neighbors(row, col)
             for cell, (r,c) in zip(neighbors, cells):
-                self.reveal_area(r,c)
+                if self.board.is_possible(r,c):
+                    self.reveal_area(r,c)
     
     def victory(self):
         ok = 0
@@ -43,7 +44,7 @@ class Game():
         """
         Handles the reveal of a cell
         """
-        if not self.game_over:
+        if not (self.game_over) and self.board.is_possible(row, col):
             current = self.board.grid[row][col]
             if not(current.is_revealed or current.is_flagged):
                 if current.is_mine:
@@ -58,7 +59,7 @@ class Game():
         """
         toggles the flag on the cell
         """
-        if not self.game_over:
+        if not (self.game_over) and self.board.is_possible(row, col):
             current = self.board.grid[row][col]
             current.toggle_flag()
 
