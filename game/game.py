@@ -1,4 +1,4 @@
-from board import Board
+from .board import Board
 
 class Game():
     def __init__(self, difficulty : str) -> None:
@@ -15,6 +15,7 @@ class Game():
              raise ValueError("Difficulty not defined")
         self.game_over = False
         self.won = False
+        self.difficulty = difficulty
         self.board.place_mines()
         self.board.calculate_all_neighbors()
     

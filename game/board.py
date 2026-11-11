@@ -1,4 +1,4 @@
-from cell import Cell
+from .cell import Cell
 from random import randint
 class Board:
     def __init__(self, width : int, height : int, mine_count : int = 0) -> None:
