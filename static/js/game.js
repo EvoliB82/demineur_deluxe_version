@@ -26,7 +26,15 @@ function generateBoard(width, height) {
 }
 
 fetch("/board-info").then(response => response.json()).then(data => {
-      generateBoard(data.width, data.height);
     });
-
+function updateBoard(i,j) {
+  const cell = baord.getElementById(`cell-${i}-${j}`);
+  fetch("/test").then(response => response.json()).then(data => {
+      if (data.is_revealed) {
+        cell.textContext = data.mine_count
+        cell.disabled
+      }
+    });
+  
+}
 
