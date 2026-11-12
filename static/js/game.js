@@ -9,6 +9,24 @@ function generateBoard(width, height) {
       cell.id = `cell-${i}-${j}`;
       cell.textContent = `Cell with (${i};${j}) as coordinates`;
       board.appendChild(cell);
+      cell.addEventListener("click", () => {
+    fetch("/reveal", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            row: i,
+            col: j
+        })
+    });
+});
     }
   }
 }
+
+fetch("/board-info").then(response => response.json()).then(data => {
+      generateBoard(data.width, data.height);
+    });
+
+
