@@ -1,6 +1,8 @@
 from flask import Blueprint, current_app, jsonify, request
+from game.game import Game
 
 game_bp = Blueprint("game", __name__)
+game = Game()
 
 def get_game(): 
     return current_app.config["GAME"]
@@ -36,5 +38,16 @@ def test():
             row_data.append(dico)
         grid_data.append(row_data)
     return jsonify(grid_data)
+
+@game.bp.route("/board-info")
+def info():
+    grid = get_game().board.grid
+    data = {
+        "width" : grid.width,
+        "height" : grid.height,
+        "mine_count" : grid.mine_count
+    }
+    return jsonify(data)
+    
 
 
