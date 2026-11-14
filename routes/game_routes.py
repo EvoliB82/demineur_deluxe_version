@@ -1,8 +1,7 @@
-from flask import Blueprint, current_app, jsonify, request
+from flask import Blueprint, current_app, jsonify, request, render_template
 from game.game import Game
 
 game_bp = Blueprint("game", __name__)
-game = Game()
 
 def get_game(): 
     return current_app.config["GAME"]
@@ -21,6 +20,7 @@ def reveal():
     
     get_game().reveal(r,c)
     print(r,c)
+    print(get_game().board.grid[r][c].is_revealed)
     return "Données reçues", 200
 
 @game_bp.route("/test")
@@ -39,15 +39,23 @@ def test():
         grid_data.append(row_data)
     return jsonify(grid_data)
 
-@game.bp.route("/board-info")
+@game_bp.route("/board-info")
 def info():
-    grid = get_game().board.grid
+    grid = get_game().board
     data = {
         "width" : grid.width,
         "height" : grid.height,
         "mine_count" : grid.mine_count
     }
     return jsonify(data)
-    
+
+@game_bp.route("/")
+def index():
+    return render_template("index.html")
+
+@game_bp.route("/new-game", methods = ["POST"])
+def new_game():
+    current_app.config["GAME"] = Game("easy")
+    return jsonify(text = "New Game !")
 
 

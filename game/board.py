@@ -57,7 +57,10 @@ class Board:
                     continue
                 neighbors.append(self.grid[row + i][col + j])
                 cells.append((row + i, col + j))
+        print(len(neighbors), cells)
         return neighbors, cells
+
+
 
 
     def calculate_neighbors(self, row : int, col : int) -> None:
@@ -85,4 +88,5 @@ class Board:
         Returns if the cell belongs to the board
         """
         return (0 <= row < self.height) and (0 <= col < self.width)
-    
+b = Board(10, 10, 5)
+b.get_neighbors(5,5)
