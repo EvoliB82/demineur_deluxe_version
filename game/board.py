@@ -57,7 +57,6 @@ class Board:
                     continue
                 neighbors.append(self.grid[row + i][col + j])
                 cells.append((row + i, col + j))
-        print(len(neighbors), cells)
         return neighbors, cells
 
 

@@ -23,18 +23,12 @@ class Game():
         current = self.board.grid[row][col]
         if current.is_revealed or current.is_flagged:
             return None
-        print(row, col, current.neighbor_mines)
         current.reveal()
         if current.neighbor_mines == 0:
             neighbors, cells = self.board.get_neighbors(row, col)
             for cell, (r,c) in zip(neighbors, cells):
                 if self.board.is_possible(r,c):
                     self.reveal_area(r,c)
-        print("Cases révélées :", sum(
-            cell.is_revealed
-            for row in self.board.grid
-            for cell in row
-            ))
     
     def victory(self):
         ok = 0

@@ -1,5 +1,7 @@
 const board = document.getElementById("board");
-const new_game = document.getElementById("new_game");
+const easy = document.getElementById("easy");
+const medium = document.getElementById("medium");
+const hard = document.getElementById("hard");
 
 function generateBoard(width, height) {
   board.replaceChildren();
@@ -45,7 +47,15 @@ function updateBoard() {
     });
 }
 
-function newGame() {
+function newGame(difficulty) {
+    fetch("/new-game", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ difficulty })
+    }).then(response => response.json())
+    .then(data => generateBoard(data.width, data.height));
 
 }
 
@@ -53,10 +63,11 @@ fetch("/board-info")
   .then(response => response.json())
   .then(data => generateBoard(data.width, data.height));
 
-new_game.addEventListener("click", () => {
-  fetch("/new-game", {
-    method : "POST"
-  })
-    .then(response => response.json())
-    .then(() => newGame());
-})
+fetch("/test-victory")
+  .then(response => response.json())
+  .then(data => console.log(data.victory, data.GO));
+
+
+easy.addEventListener("click", () => newGame("easy"));
+medium.addEventListener("click", () => newGame("medium"));
+hard.addEventListener("click", () => newGame("hard"));

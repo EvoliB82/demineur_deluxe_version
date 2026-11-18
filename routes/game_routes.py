@@ -39,6 +39,14 @@ def test():
         grid_data.append(row_data)
     return jsonify(grid_data)
 
+@game_bp.route("/test-victory")
+def victory():
+    data = {
+        "victory" : get_game().won,
+        "GO" : get_game().game_over
+    }
+    return jsonify(data)
+
 @game_bp.route("/board-info")
 def info():
     grid = get_game().board
@@ -55,7 +63,13 @@ def index():
 
 @game_bp.route("/new-game", methods = ["POST"])
 def new_game():
-    current_app.config["GAME"] = Game("easy")
-    return jsonify(text = "New Game !")
-
+    data_js = request.get_json()
+    current_app.config["GAME"] = Game(data_js["difficulty"])
+    grid = get_game().board
+    data = {
+        "height" : grid.height,
+        "width" : grid.width
+    }
+    return jsonify(data)
+    
 
