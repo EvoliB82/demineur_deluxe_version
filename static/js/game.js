@@ -2,6 +2,7 @@ const board = document.getElementById("board");
 const easy = document.getElementById("easy");
 const medium = document.getElementById("medium");
 const hard = document.getElementById("hard");
+const victory = document.getElementById("victory")
 
 function generateBoard(width, height) {
   board.replaceChildren();
@@ -25,7 +26,7 @@ function generateBoard(width, height) {
       });
     }
   }
-}   // <- generateBoard se ferme ici
+} 
 
 function updateBoard() {
   fetch("/test")
@@ -65,7 +66,16 @@ fetch("/board-info")
 
 fetch("/test-victory")
   .then(response => response.json())
-  .then(data => console.log(data.victory, data.GO));
+  .then(data => {
+    if (data.GO === true) {
+      if (data.victory === true){
+      victory.textContent = "Victory !";
+      }
+      else {
+        victory.textContent = "Defeat !"
+      }
+    }
+  });
 
 
 easy.addEventListener("click", () => newGame("easy"));
