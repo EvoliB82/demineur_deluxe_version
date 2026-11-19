@@ -6,11 +6,11 @@ class Game():
         Starts the game
         """
         if difficulty == "easy":
-            self.board = Board(10,10,5)
+            self.board = Board(10,10,10)
         elif difficulty == "medium":
-            self.board = Board(15,15,10)
+            self.board = Board(15,15,20)
         elif difficulty == "hard":
-            self.board = Board(20, 30, 15)
+            self.board = Board(40, 15, 40)
         else:
              raise ValueError("Difficulty not defined")
         self.game_over = False

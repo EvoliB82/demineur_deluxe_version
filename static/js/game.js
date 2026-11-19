@@ -8,6 +8,7 @@ function generateBoard(width, height) {
   board.replaceChildren();
   board.style.display = "grid";
   board.style.gridTemplateColumns = `repeat(${width}, 2rem)`;
+  victory.textContent = "In Game";
   for (let i = 0; i < height; i++) {
     for (let j = 0; j < width; j++) {
       const cell = document.createElement("button");
@@ -46,6 +47,7 @@ function updateBoard() {
         }
       }
     });
+    get_victory();
 }
 
 function newGame(difficulty) {
@@ -64,19 +66,23 @@ fetch("/board-info")
   .then(response => response.json())
   .then(data => generateBoard(data.width, data.height));
 
-fetch("/test-victory")
-  .then(response => response.json())
-  .then(data => {
-    if (data.GO === true) {
-      if (data.victory === true){
-      victory.textContent = "Victory !";
+function get_victory() {
+    fetch("/test-victory")
+    .then(response => response.json())
+    .then(data => {
+      if (data.GO === true) {
+        if (data.victory === true){
+        victory.textContent = "Victory !";
+        }
+        else {
+          victory.textContent = "Defeat !"
+        }
       }
       else {
-        victory.textContent = "Defeat !"
+        victory.textContent = "In Game";
       }
-    }
-  });
-
+    });
+  }
 
 easy.addEventListener("click", () => newGame("easy"));
 medium.addEventListener("click", () => newGame("medium"));
