@@ -3,12 +3,20 @@ const easy = document.getElementById("easy");
 const medium = document.getElementById("medium");
 const hard = document.getElementById("hard");
 const victory = document.getElementById("victory")
+const mine = document.getElementById("mine_count");
+let timer = null;
 
 function generateBoard(width, height) {
   board.replaceChildren();
   board.style.display = "grid";
   board.style.gridTemplateColumns = `repeat(${width}, 2rem)`;
   victory.textContent = "In Game";
+  fetch("/board-info")
+  .then(response => response.json())
+  .then(data => {
+    mine.textContent = data.mine_count;
+  }
+  );
   for (let i = 0; i < height; i++) {
     for (let j = 0; j < width; j++) {
       const cell = document.createElement("button");
@@ -64,7 +72,10 @@ function newGame(difficulty) {
 
 fetch("/board-info")
   .then(response => response.json())
-  .then(data => generateBoard(data.width, data.height));
+  .then(data => {
+    generateBoard(data.width, data.height);
+  }
+  );
 
 function get_victory() {
     fetch("/test-victory")
@@ -83,6 +94,10 @@ function get_victory() {
       }
     });
   }
+
+timer = setInterval(() => {
+
+}, 1000);
 
 easy.addEventListener("click", () => newGame("easy"));
 medium.addEventListener("click", () => newGame("medium"));
