@@ -7,10 +7,7 @@ class Board:
         """
         self.width = width
         self.height = height
-        if (0 <= mine_count < (width * height) // 9):
-            self.mine_count = mine_count
-        else:
-            self.mine_count = (width * height) // 9
+        self.mine_count = mine_count
         self.grid = [[Cell() for _ in range(self.width)] for _ in range(self.height)]
 
     def place_mines(self):

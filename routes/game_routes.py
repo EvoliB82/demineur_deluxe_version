@@ -19,25 +19,36 @@ def reveal():
     c = data["col"]
     
     get_game().reveal(r,c)
-    print(r,c)
-    print(get_game().board.grid[r][c].is_revealed)
-    return "Données reçues", 200
+    return jsonify({"success": True})
+
+
+@game_bp.route("/toggle-flag", methods=["POST"])
+def flag():
+    data = request.get_json()
+    r = data["row"]
+    c = data["col"]
+    
+    get_game().toggle_flag(r,c)
+    return jsonify({"success": True})
 
 @game_bp.route("/test")
 def test():
-    grid = get_game().board.grid
-    grid_data= []
-    for i in range(get_game().board.height):
+    game = get_game()
+    grid = game.board.grid
+    grid_data = []
+    for i in range(game.board.height):
         row_data = []
-        for j in range(get_game().board.width):
-            dico = {
-                    "revealed" : grid[i][j].is_revealed,
-                    "flagged" : grid[i][j].is_flagged,
-                    "neighbor_mines" : grid[i][j].neighbor_mines if grid[i][j].is_revealed else None
-                }
-            row_data.append(dico)
+        for j in range(game.board.width):
+            cell = grid[i][j]
+            row_data.append({
+                "revealed": cell.is_revealed,
+                "flagged": cell.is_flagged,
+                "neighbor_mines": cell.neighbor_mines if cell.is_revealed else None,
+                "is_mine": cell.is_mine if game.game_over else None,
+            })
         grid_data.append(row_data)
     return jsonify(grid_data)
+
 
 @game_bp.route("/test-victory")
 def victory():
