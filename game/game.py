@@ -6,7 +6,7 @@ class Game():
         Starts the game
         """
         if difficulty == "easy":
-            self.board = Board(10,10,4)
+            self.board = Board(10,10,10)
         elif difficulty == "medium":
             self.board = Board(15,15,20)
         elif difficulty == "hard":
@@ -47,6 +47,7 @@ class Game():
         if ok == maxi:
             self.won = True
             self.game_over = True
+            self.finish()
 
     def flag_victory(self) -> None:
         """
@@ -83,7 +84,7 @@ class Game():
                     current.reveal()
                     self.game_over = True
                     self.won = False
-                    self.finish
+                    self.finish()
                 else:
                     self.reveal_area(row,col)
                     self.victory()
