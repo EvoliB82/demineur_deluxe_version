@@ -11,14 +11,11 @@ const hard = document.getElementById("hard");
 const victory = document.getElementById("victory");
 const mine = document.getElementById("mine_count");
 const time = document.getElementById("time");
-
+const flagsRemaining = document.getElementById("flags-remaining");
 
 function startTimerIfNeeded() {
     startTimer(time);
 }
-
-
-import { generateBoard, updateBoard } from "./board.js";
 
 getBoardInfo().then(data => {
     generateBoard(data.width, data.height, board, victory, mine, startTimerIfNeeded, checkVictory);
@@ -26,18 +23,31 @@ getBoardInfo().then(data => {
     checkVictory(victory);
 });
 
+function selectDifficulty(selected) {
+    easy.classList.remove("active");
+    medium.classList.remove("active");
+    hard.classList.remove("active");
+
+    selected.classList.add("active");
+}
+
+selectDifficulty(easy);
+
 easy.addEventListener("click", () => {
     resetTimer(time);
+    selectDifficulty(easy);
     newGame("easy", board, victory, mine, startTimerIfNeeded, checkVictory);
 });
 
 medium.addEventListener("click", () => {
     resetTimer(time);
+    selectDifficulty(medium);    
     newGame("medium", board, victory, mine, startTimerIfNeeded, checkVictory);
 });
 
 hard.addEventListener("click", () => {
     resetTimer(time);
+    selectDifficulty(hard);
     newGame("hard", board, victory, mine, startTimerIfNeeded, checkVictory);
 });
 

@@ -9,7 +9,7 @@
 
 </head>
 <body>
-    
+    <main id = "game-container">
     <div>
         <h1> Welcome to my Minesweeper ! </h1>
         <p> Are you ready ? </p>
@@ -20,6 +20,7 @@
         <div id = "game-info">
             <h2 id = "mine_count">10 mines on the board</h2>  
             <h2 id = "time"> Time 0 : 00 </h2>
+            <h2 id="flags-remaining">Flags: 0</h2>
         </div>
         <p id = "victory"> In game </p>
         <button type = "button" class = "difficulty" id = "easy"> Easy </button>
@@ -38,6 +39,7 @@
         <button type = "button" class = "cell" id = "cell-8"> Cell 8 </button>
         <button type = "button" class = "cell" id = "cell-9"> Cell 9 </button>
     </div>
+    </main>
     <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
