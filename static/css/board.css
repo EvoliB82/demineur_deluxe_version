@@ -102,3 +102,102 @@
         background-color: #7F1D1D;
     }
 }
+
+
+
+/* =========================
+   TILE SKINS
+========================= */
+
+/* Classic Wood */
+.cell.skin-tile-1:not(.revealed) {
+    background: linear-gradient(135deg, #9b6538, #684124);
+    border-color: #bd8956;
+}
+
+.cell.skin-tile-1:hover:not(.revealed) {
+    background: #b47b49;
+}
+
+/* Classic Stone */
+.cell.skin-tile-2:not(.revealed) {
+    background: linear-gradient(135deg, #858b96, #4b5563);
+    border-color: #aab1bd;
+}
+
+.cell.skin-tile-2:hover:not(.revealed) {
+    background: #a1a8b3;
+}
+
+/* Classic Ocean */
+.cell.skin-tile-3:not(.revealed) {
+    background: linear-gradient(135deg, #0284C7, #164E83);
+    border-color: #38BDF8;
+}
+
+.cell.skin-tile-3:hover:not(.revealed) {
+    background: #0EA5E9;
+}
+
+/* Classic Neon */
+.cell.skin-tile-4:not(.revealed) {
+    background: #172554;
+    border-color: #38BDF8;
+    box-shadow: inset 0 0 5px #0EA5E9;
+}
+
+.cell.skin-tile-4:hover:not(.revealed) {
+    background: #1E3A8A;
+    box-shadow: 0 0 8px #38BDF8;
+}
+
+
+/* =========================
+   BOARD SKINS
+========================= */
+
+/* Forest */
+#board.board-skin-5 {
+    background: linear-gradient(135deg, #14532D, #052E16);
+    padding: 10px;
+    border: 3px solid #4D7C0F;
+    border-radius: 8px;
+}
+
+/* Marble */
+#board.board-skin-6 {
+    background: linear-gradient(135deg, #e5e7eb, #9ca3af, #f3f4f6);
+    padding: 10px;
+    border: 3px solid #6b7280;
+    border-radius: 8px;
+}
+
+/* Galaxy */
+#board.board-skin-7 {
+    background: radial-gradient(circle, #581C87, #1E1B4B, #020617);
+    padding: 10px;
+    border: 3px solid #A855F7;
+    border-radius: 8px;
+}
+
+
+/* =========================
+   BOMB SKINS
+========================= */
+
+.cell.mine {
+    font-size: 20px;
+}
+
+.cell.mine:has(+ *) {
+    text-shadow: 0 0 5px currentColor;
+}
+
+
+/* =========================
+   FLAG SKINS
+========================= */
+
+.cell.skin-tile-4:not(.revealed) {
+    transition: background-color 0.15s, box-shadow 0.15s;
+}

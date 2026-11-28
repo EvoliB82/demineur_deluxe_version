@@ -1,41 +1,62 @@
-import {newGameRequest, testVictory} from "./api.js";
-import {generateBoard} from "./board.js";
-import {stopTimer} from "./timer.js"
+
+import { newGameRequest, testVictory } from "./api.js";
+import { generateBoard } from "./board.js";
+import { stopTimer } from "./timer.js";
+import { playSfx } from "./audio.js";
 
 let hasCelebrated = false;
+let hasEnded = false;
 
 export function newGame(difficulty, board, victory, mine, startTimerIfNeeded, checkVictory) {
     hasCelebrated = false;
+    hasEnded = false;
 
     newGameRequest(difficulty).then(data => {
-        generateBoard(data.width, data.height, board, victory, mine, startTimerIfNeeded, checkVictory);
+        generateBoard(
+            data.width,
+            data.height,
+            board,
+            victory,
+            mine,
+            startTimerIfNeeded,
+            checkVictory
+        );
     });
 }
+
 export function checkVictory(victory) {
-  testVictory().then(data => {
-      if (data.GO === true) {
-      if (data.victory === true) {
-          stopTimer();
-          victory.textContent = "Victory !";
+    testVictory().then(data => {
+        if (data.GO === true) {
+            stopTimer();
 
-          if (!hasCelebrated) {
-              launchFireworks();
-              hasCelebrated = true;
-          }
-      }
-        else {
-          victory.textContent = "Defeat !"
-          stopTimer();
+            if (data.victory === true) {
+                victory.textContent = "Victory !";
+
+                if (!hasEnded) {
+                    playSfx("victory");
+                    hasEnded = true;
+                }
+
+                if (!hasCelebrated) {
+                    launchFireworks();
+                    hasCelebrated = true;
+                }
+            } else {
+                victory.textContent = "Defeat !";
+
+                if (!hasEnded) {
+                    playSfx("defeat");
+                    hasEnded = true;
+                }
+            }
+        } else {
+            victory.textContent = "In Game";
         }
-      }
-      else {
-        victory.textContent = "In Game";
-      }
     });
-  }
+}
 
 
-  function launchFireworks() {
+function launchFireworks() {
     const container = document.createElement("div");
     container.className = "fireworks";
 

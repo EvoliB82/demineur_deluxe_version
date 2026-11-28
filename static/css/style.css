@@ -146,3 +146,204 @@ h2 {
         opacity: 0;
     }
 }
+
+
+
+/* ============================= */
+/* NAVIGATION */
+/* ============================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+#navigation {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #20232b;
+}
+
+#navigation button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    background: #414654;
+    color: white;
+    transition: 0.2s;
+}
+
+#navigation button:hover {
+    background: #6478a5;
+}
+
+
+/* ============================= */
+/* SHOP */
+/* ============================= */
+
+#shop {
+    width: min(1100px, 90%);
+    margin: 60px auto;
+    padding: 30px;
+    background: #252a35;
+    color: white;
+    border-radius: 15px;
+    box-sizing: border-box;
+    scroll-margin-top: 85px;
+}
+
+#shop h1 {
+    text-align: center;
+    font-size: 36px;
+}
+
+#shop-coins {
+    text-align: center;
+    color: #ffd447;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+
+/* ============================= */
+/* CATEGORIES */
+/* ============================= */
+
+#shop-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.shop-category {
+    padding: 12px 22px;
+    border: 2px solid #596276;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.shop-category:hover {
+    background: #414d68;
+}
+
+.shop-category.active {
+    background: #526b9b;
+    border-color: #829bc9;
+}
+
+
+/* ============================= */
+/* ARTICLES */
+/* ============================= */
+
+#shop-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.shop-item {
+    background: #353c4b;
+    border: 1px solid #50596d;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.shop-item:hover {
+    transform: translateY(-4px);
+    border-color: #91a9d8;
+}
+
+.shop-item h3 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.shop-item p {
+    color: #ffd447;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.shop-item button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 7px;
+    background: #5879b7;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.shop-item button:hover:not(:disabled) {
+    background: #7799d8;
+}
+
+.shop-item button:disabled {
+    background: #505663;
+    color: #c4c7ce;
+    cursor: not-allowed;
+}
+
+
+/* ============================= */
+/* MESSAGES */
+/* ============================= */
+
+#shop-message {
+    text-align: center;
+    font-weight: bold;
+    min-height: 24px;
+}
+
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 600px) {
+    #shop {
+        width: 95%;
+        padding: 15px;
+        margin: 30px auto;
+    }
+
+    #shop-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .shop-item {
+        padding: 12px;
+    }
+
+    #shop-categories {
+        gap: 7px;
+    }
+
+    .shop-category {
+        padding: 9px 12px;
+    }
+}
+
+#coin-count {
+    color: #ffd447;
+}
