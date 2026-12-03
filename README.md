@@ -51,7 +51,7 @@ The project combines the classic Minesweeper gameplay with a progression system,
 
 ```bash
 git clone https://github.com/EvoliB82/demineur_deluxe_version
-cd demineur
+cd demineur_deluxe_version
 ```
 
 ### 2. Create a virtual environment
